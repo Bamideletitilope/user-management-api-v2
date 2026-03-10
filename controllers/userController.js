@@ -5,8 +5,8 @@ async function getUsers(req, res) {
         const user = await User.find({});
         res.status(200).json({
             success: true,
-            count: user.length,
-            data: user,
+            count: users.length,
+            data: users,
         });
     } catch (error) {
         res.status(500).json({
@@ -26,6 +26,10 @@ async function getUser(req, res) {
                 message: 'User not found',
             });
         }
+        res.status(200).json({
+            success: true,
+            data: user
+        });
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -44,7 +48,7 @@ async function addUser(req, res) {
         });
     } catch (error) {
         if (error.code === 11000) {
-            return res.status(409).json({sucess: false, message: 'Email already exists'});
+            return res.status(409).json({success: false, message: 'Email already exists'});
         }
         res.status(400).json({ success:false, message: error.message});
     }
@@ -76,7 +80,7 @@ async function removeUser(req, res) {
             return res.status(404).json({ success: false, message: 'User not found'});
         }
 
-        res.status(200).json({ sucess: true, message: 'User deleted successfully'});
+        res.status(200).json({ success: true, message: 'User deleted successfully'});
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }

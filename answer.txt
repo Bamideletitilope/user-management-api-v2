@@ -1,0 +1,39 @@
+             Conceptual Questions
+5.	What is Mongoose and why do we use it instead of the native MongoDB driver? 
+    What does it give us that the driver does not?
+Mongoose is an Object Data Modeling (ODM) library for Node.js and MongoDB, it sits on top of the MongoDB native driver and provides a structured, schema-based way to work with MongoDB data.
+It adds higher-level features that make development easier and safer, especially for large applications 
+While the native MongoDB driver is like a set of power tools that lets you interact with the database directly, but it is low-level and unopinionated
+Mongoose allows you to define a Schema, ensuring that every document follows a specific structure.
+Mongoose allows automatic validation before saving data.
+Mongoose supports middleware, You can add custom methods to models.
+
+
+6.	What is a Mongoose Schema? How does it differ from what we did with the users.json file in the previous version of this exercise
+A Mongoose Schema is a blueprint that defines the structure of documents stored in a MongoDB collection.
+it describes to MongoDB what the data and data structure should look like. 
+while the users.json file is just a static file storing raw data, without defining rules and structure for database documents
+
+
+the unique: true rule on the email field in the Schema means MongoDB will automatically reject duplicate emails. But we also handle error code 11000 in the controller. Why do we need both the schema rule AND the error handler?
+We must handle the error so the application doesn't crash and can return a meaningful response, even though MongoDB rejects duplicates.
+
+8.	What would happen if you called connectDB() after app.listen()? Would there be any problems? Explain your reasoning
+If you call connectDB() after app.listen(), the server will start accepting requests before the database connection is established, 
+which can lead to problems such as database errors, rejected promises, failed API responses especially if the requests needs response from the database but the database is not connected yet.
+
+
+9.	Why is it important to store your MONGO_URI in a .env file rather than writing it directly in db.js?
+the MONGO_URI is an important and sensitive information such as the database username and password.
+writing it directly in your db.js file means when you push your code to github, it also get pushed online and accessible to everyone online
+and hackers can easily get hold of your data leading to data compromise.
+
+10.	In the login controller, we return the same error message ("Invalid email or password") whether the email does not exist OR the password is wrong. 
+Why is this better from a security perspective than returning specific messages like "User not found" or "Incorrect password"?
+If the API returns "User not found," an attacker can use a script to test thousands of random email addresses as attacker quickly learns which emails are registered on the platform and which are not.
+But in case of same generic error, the attacker has no idea if the email is valid or not since every attempt looks the same and the attacker is forced to keep guessing both the email and the password at the same time.
+
+
+11.	The register controller uses new User() followed by user.save(), while the CRUD controller uses User.create(). Both save a document — what is the key difference, and why does it matter for password hashing?
+In the register controller, we use the two-step new User() approach because it's more explicit and allows us to perform manual checks on the user object before committing it to the database. 
+In CRUD, we use create() for speed and readability when we're just dumping validated data into a collection.
